@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Six Years of Us 💜💙</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{font-family:Quicksand,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 20% 20%,#4b1f8f 0,transparent 55%),radial-gradient(ellipse at 85% 75%,#14468f 0,transparent 55%),#0a0724}
+  canvas{display:block;touch-action:none}
+  h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400}
+  header,footer{position:fixed;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 1px 8px #000}
+  header{top:0;padding:max(10px,env(safe-area-inset-top)) 10px 0}
+  h1{font-size:clamp(2.2rem,8vw,3.6rem);color:#f3e4ff;text-shadow:0 0 20px #a96bff,0 0 40px #3f8cff}
+  footer{bottom:0;padding:0 10px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:7px}
+  #since{font-size:.85rem;opacity:.9}
+  .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  #again[hidden]{display:none}
+  button{pointer-events:auto;font:700 .95rem Quicksand,system-ui,sans-serif;color:#fff;border:0;border-radius:99px;padding:11px 20px;cursor:pointer;background:linear-gradient(135deg,#8b4dff,#2f7dff);box-shadow:0 0 18px #7a5cff99}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .screen{position:fixed;inset:0;display:none;place-items:center;padding:18px;z-index:5}
+  .screen.show{display:grid}
+  #start{background:#0a0724d9;text-align:center}
+  #start h2{font-size:clamp(3rem,13vw,5.5rem);text-shadow:0 0 25px #a96bff}
+  #start p{margin:8px 0 24px;line-height:1.6}
+  #overlay{background:#05031488}
+  #card{width:min(440px,100%);max-height:100%;overflow-y:auto;text-align:center;border-radius:26px;padding:26px 24px;background:linear-gradient(160deg,#3b1d78f2,#15356ff2);border:1px solid #d9c2ff88;box-shadow:0 0 45px #8b5cffaa;animation:in .6s cubic-bezier(.2,1.3,.4,1)}
+  #card{scrollbar-width:none;-ms-overflow-style:none}
+  #card::-webkit-scrollbar{display:none}
+  #icon{font-size:2.6rem}
+  #card h2{font-size:2.5rem;line-height:1.15;color:#eadbff}
+  #when{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#a9d4ff;margin:2px 0 12px}
+  #msg{line-height:1.7;white-space:pre-line}
+  #sign{font-size:1.7rem;margin:12px 0 14px;color:#ffd9f4}
+  .polaroid{display:inline-block;background:#fff;padding:8px 8px 4px;border-radius:6px;box-shadow:0 8px 22px #0008;transform:rotate(-2deg);max-width:100%;margin-bottom:12px}
+  .polaroid img{display:block;margin:0 auto;max-width:100%;max-height:30vh;border-radius:3px}
+  .polaroid span{display:block;font:400 1.35rem 'Great Vibes',cursive;color:#3b1d78;padding-top:3px}
+  #strip{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  #strip img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #fff;border-radius:5px;cursor:pointer}
+  #start img{width:min(300px,72vw);max-height:30vh;object-fit:cover;border:8px solid #fff;border-radius:8px;transform:rotate(-3deg);box-shadow:0 0 35px #a96bffaa;margin:8px 0 12px}
+  @keyframes in{from{opacity:0;transform:translateY(30px) scale(.85)}}
+  @media (prefers-reduced-motion:reduce){#card{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Six Years of Us</h1>
+  <p id="hint">Tap our photos · 0 of 6 opened</p>
+</header>
+<footer>
+  <div id="since"></div>
+  <div class="row">
+    <button id="next">✨ Next memory</button>
+    <button id="music" aria-pressed="false">🎵 Music</button>
+    <button id="again" hidden>🔁 Watch again</button>
+  </div>
+</footer>
+
+<div id="start" class="screen show">
+  <div>
+    <h2>For Amasha</h2>
+    <img id="cover" alt="Amasha and Ranul">
+    <p>26 December 2020 → forever<br>Turn your sound on 🎧</p>
+    <button id="begin">Open my heart 💜</button>
+  </div>
+</div>
+
+<div id="overlay" class="screen" role="dialog" aria-modal="true" aria-labelledby="title">
+  <div id="card">
+    <div id="icon"></div>
+    <h2 id="title"></h2>
+    <div id="when"></div>
+    <figure class="polaroid" id="frame"><img id="photo" alt=""><span id="caption"></span></figure>
+    <div id="strip"></div>
+    <p id="msg"></p>
+    <p id="sign" class="script">Yours, Ranul 💙</p>
+    <button id="close">Keep going</button>
+  </div>
+</div>
+
+<script src="photos.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ====== EDIT YOUR WORDS HERE ====== */
+const CHAPTERS = [
+  { icon:'💬', label:'Just Friends', when:'December 2020', caption:'Look at those smiles', title:'It started with a hello',
+    msg:"We weren't looking for a love story. We only meant to be friends, two people talking.\n\nI had no idea I was saying hello to my favourite person." },
+  { icon:'💜', label:'Falling', when:'One thing led to another', caption:'My shoulder is yours · 28.03.2023', title:'Friends, then everything',
+    msg:"Somewhere between one chat and the next, you stopped being just a friend.\n\nI can't name the exact moment. I only know I'm so glad it happened." },
+  { icon:'🌈', label:'Rainy Days', when:'The hard times', caption:'Grumpy face? Still love you', title:'Not always sunshine',
+    msg:"We fought. We cried. Some days were really heavy, and some days you gave me that face.\n\nBut neither of us let go, and that is the part of our story I'm proudest of." },
+  { icon:'⭐', label:'My Star', when:'The woman you are', caption:'My favourite work of art', title:'Hardworking and kind',
+    msg:"I see how hard you work, even when you're tired. I see how kind you are, even when nobody is watching.\n\nI'm so proud of you, Amasha. In a room full of art, I'd still be looking at you." },
+  { icon:'🎶', label:'Our Songs', when:'Your soundtrack', caption:'Picture perfect', title:'You, in every song',
+    msg:"Taylor can have her eras and Selena can have the spotlight.\n\nMy favourite era is every one with you in it, and my favourite voice is still yours." },
+  { icon:'✈️', label:'Adventures', when:'What comes next', caption:'Wherever you go, I go', title:'Food, maps and you',
+    msg:"I want to get lost in new cities with you, try everything on the menu, and steal a bite from your plate.\n\nPick the first place. I'm coming." },
+];
+const FINALE = { icon:'♾️', label:'', when:'26 December · Year Six', title:'Happy Anniversary, my love',
+  msg:"Amasha, six years ago I found a friend. Today you are my love, my home and my best adventure.\n\nThank you for staying through the sunshine and the storms. You are purple, I am blue, and my life is so much more beautiful where we mix.\n\nI choose you again, today and for all the years to come. I love you." };
+/* ================================== */
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const START = new Date(2020, 11, 26);
+function since(){
+  const s = Math.max(0, Math.floor((Date.now() - START) / 1000));
+  $('since').textContent = `Together for ${Math.floor(s/86400).toLocaleString()} days, ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s 💞`;
+}
+since(); setInterval(since, 1000);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, .1, 300);
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true }); } catch (e) {}
+if (renderer) { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); document.body.prepend(renderer.domElement); }
+scene.add(new THREE.HemisphereLight(0xe6d5ff, 0x1a2a66, 2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 6, 8); scene.add(sun);
+
+const PURPLE = new THREE.Color(0xb46bff), BLUE = new THREE.Color(0x3fa0ff), PINK = new THREE.Color(0xffa8ec);
+function canvasTex(w, h, draw){
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const dot = canvasTex(64, 64, g => {
+  const r = g.createRadialGradient(32,32,0,32,32,32);
+  r.addColorStop(0,'#fff'); r.addColorStop(.3,'#ffffffcc'); r.addColorStop(1,'#fff0');
+  g.fillStyle = r; g.fillRect(0,0,64,64);
+});
+const glowSprite = (color, size, opacity=1) => {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:dot, color, opacity, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false}));
+  s.scale.setScalar(size); return s;
+};
+function points(n, size){
+  const pos = new Float32Array(n*3), col = new Float32Array(n*3), g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({size, map:dot, vertexColors:true, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false}));
+  p.frustumCulled = false; scene.add(p); return {p, pos, col, g};
+}
+
+/* Stars */
+const sky = points(900, .45);
+for (let i = 0; i < 900; i++) {
+  sky.pos.set([(Math.random()-.5)*130, (Math.random()-.5)*130, -15 - Math.random()*60], i*3);
+  new THREE.Color().lerpColors(PURPLE, BLUE, Math.random()).lerp(new THREE.Color(0xffffff), .5).toArray(sky.col, i*3);
+}
+
+/* The heart made of thousands of lights */
+const N = 3200, heart = points(N, .17);
+const heartPts = [], textPts = [];
+for (let i = 0; i < N; i++) {
+  const t = Math.random()*Math.PI*2, f = i < N*.7 ? 1 - Math.random()*.08 : Math.sqrt(Math.random());
+  const x = 16*Math.sin(t)**3, y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+  heartPts.push([x*f*.14, y*f*.14 + .3, (Math.random()-.5) * 1.5*(1-f*f*.7)]);
+  heart.pos.set([(Math.random()-.5)*40, (Math.random()-.5)*40, (Math.random()-.5)*20], i*3);
+}
+function makeText(){                       // points that spell "A ♥ R  6 Years"
+  const c = document.createElement('canvas'); c.width = 300; c.height = 220;
+  const g = c.getContext('2d'); g.textAlign = 'center'; g.fillStyle = '#fff';
+  g.font = 'bold 96px Georgia, serif'; g.fillText('A ♥ R', 150, 95);
+  g.font = 'bold 64px Georgia, serif'; g.fillText('6 Years', 150, 185);
+  const d = g.getImageData(0,0,300,220).data, all = [];
+  for (let y = 0; y < 220; y += 2) for (let x = 0; x < 300; x += 2) if (d[(y*300+x)*4+3] > 128) all.push([(x-150)*.026, (112-y)*.026, 0]);
+  for (let i = 0; i < N; i++) textPts.push(all[Math.floor(i*all.length/N)]);
+}
+makeText();
+
+/* Two souls circling the heart: her purple, his blue */
+const souls = [PURPLE, BLUE].map(c => {
+  const g = glowSprite(c, 1.3), core = glowSprite(0xffffff, .4); g.add(core); core.scale.setScalar(.35); scene.add(g);
+  return { g, trail: Array.from({length:22}, (_, i) => { const s = glowSprite(c, .55*(1-i/24), .5*(1-i/22)); scene.add(s); return s; }) };
+});
+
+/* Six memories: a floating polaroid for each */
+const PH = window.PHOTOS || [];
+const sphere = r => new THREE.SphereGeometry(r, 20, 20);
+$('cover').src = PH[4]?.src || ''; if (!PH.length) $('cover').hidden = true;
+function polaroid(i){
+  const c = document.createElement('canvas'); c.width = 440; c.height = 480;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0,0,440,480); g.fillStyle = i%2 ? '#3fa0ff' : '#b46bff'; g.fillRect(16,16,408,408);
+  g.textAlign = 'center'; g.font = '44px sans-serif'; g.fillText(CHAPTERS[i].icon, 220, 468);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  if (PH[i]) {
+    const img = new Image();
+    img.onload = () => {                       // square crop centred on our faces
+      const s = Math.min(img.width, img.height);
+      const x = THREE.MathUtils.clamp(PH[i].fx*img.width - s/2, 0, img.width - s);
+      const y = THREE.MathUtils.clamp(PH[i].fy*img.height - s/2, 0, img.height - s);
+      g.drawImage(img, x, y, s, s, 16, 16, 408, 408); t.needsUpdate = true;
+    };
+    img.src = PH[i].src;
+  }
+  return new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.4), new THREE.MeshBasicMaterial({map:t, side:THREE.DoubleSide}));
+}
+function labelSprite(text){
+  const t = canvasTex(512, 96, g => {
+    g.font = '700 46px Quicksand, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = '#000'; g.shadowBlur = 10; g.fillStyle = '#fff'; g.fillText(text, 256, 48);
+  });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, depthWrite:false}));
+  s.scale.set(3.4, .64, 1); s.position.y = -1.35; return s;
+}
+const seen = new Set();
+const memories = CHAPTERS.map((c, i) => {
+  const holder = new THREE.Group(), model = new THREE.Group(), halo = glowSprite(i%2 ? BLUE : PURPLE, 4.4, .55);
+  halo.position.z = -.3;
+  model.add(polaroid(i));
+  const label = labelSprite(`${i+1} · ${c.label}`); label.position.y = -1.6;
+  const target = new THREE.Mesh(sphere(1.4), new THREE.MeshBasicMaterial({visible:false}));
+  target.userData.i = i;
+  holder.add(halo, model, label, target); scene.add(holder);
+  return { holder, model, halo, target, label };
+});
+
+function resize(){
+  const a = innerWidth/innerHeight, tall = a < 1;
+  const rx = tall ? 3 : 7.6, ry = tall ? 6 : 4, k = Math.tan(THREE.MathUtils.degToRad(25));
+  camera.aspect = a; camera.position.z = Math.max((rx+1.4)/(k*a), (ry+(tall ? 2.6 : 2.4))/k); camera.updateProjectionMatrix();
+  renderer?.setSize(innerWidth, innerHeight);
+  memories.forEach((m, i) => {
+    const ang = THREE.MathUtils.degToRad([120,60,0,-60,-120,180][i]);
+    m.holder.userData.home = [Math.cos(ang)*rx, Math.sin(ang)*ry];
+    m.holder.scale.setScalar(tall ? .9 : 1);
+  });
+}
+addEventListener('resize', resize); resize();
+
+/* Sky lanterns, shooting stars, fireworks */
+const lanterns = Array.from({length:22}, () => {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.34,.24,.6,12,1,true), new THREE.MeshBasicMaterial({color:Math.random()<.5 ? 0xc99bff : 0x8cc4ff, transparent:true, opacity:.65, side:THREE.DoubleSide})));
+  g.add(glowSprite(0xffd9a0, 1, .7));
+  g.position.set((Math.random()-.5)*50, (Math.random()-.5)*40, -8 - Math.random()*18);
+  g.userData.v = .5 + Math.random()*.8; scene.add(g); return g;
+});
+const temps = [];
+function spark(pos, v, color, size, life, gravity){
+  const s = glowSprite(color, size); s.position.copy(pos); s.userData = {v, life, max:life, gravity}; scene.add(s); temps.push(s);
+}
+function firework(x, y){
+  const p = new THREE.Vector3(x, y, -2), c = [PURPLE, BLUE, PINK][Math.floor(Math.random()*3)];
+  for (let i = 0; i < 70; i++) spark(p, new THREE.Vector3().randomDirection().multiplyScalar(3 + Math.random()*2), c, .5, 1.6, 2);
+}
+let shootWait = 2, comet = null;
+
+/* Opening memories */
+let current = -1, finale = false, finaleT = 0, showTimer;
+function setPhoto(i){
+  $('frame').hidden = !PH[i]; if (!PH[i]) return;
+  $('photo').src = PH[i].src; $('photo').alt = CHAPTERS[i].caption; $('caption').textContent = CHAPTERS[i].caption;
+}
+PH.forEach((p, i) => {
+  const img = new Image(); img.src = p.src; img.alt = CHAPTERS[i].caption;
+  img.style.objectPosition = `${p.fx*100}% ${p.fy*100}%`;
+  img.onclick = () => { setPhoto(i); $('card').scrollTo({top:0, behavior:'smooth'}); };
+  $('strip').append(img);
+});
+function card(c, last){
+  if (last) setPhoto(1); else setPhoto(CHAPTERS.indexOf(c));
+  $('strip').style.display = last && PH.length ? 'grid' : 'none';
+  $('icon').textContent = c.icon; $('title').textContent = c.title; $('when').textContent = c.when; $('msg').textContent = c.msg;
+  $('close').textContent = last ? 'Forever 💜' : 'Keep going';
+  $('overlay').classList.add('show'); $('card').scrollTop = 0; $('close').focus({preventScroll:true});
+}
+function open(i){
+  if (showTimer || finale && finaleT < 6) return;
+  current = i; seen.add(i); chime();
+  $('hint').textContent = `Our photos: ${seen.size} of 6 opened`;
+  const m = memories[i];
+  for (let k = 0; k < 40; k++) spark(m.holder.position, new THREE.Vector3().randomDirection().multiplyScalar(3), i%2 ? BLUE : PURPLE, .45, 1.1, 1);
+  showTimer = setTimeout(() => { showTimer = null; card(CHAPTERS[i]); }, 850);
+}
+function startFinale(){
+  finale = true; finaleT = 0;
+  memories.forEach(m => m.label.visible = false);
+  $('hint').textContent = 'Happy 6th Anniversary 💜💙';
+  $('next').textContent = '💌 My letter';
+  for (let i = 0; i < 12; i++) setTimeout(() => firework((Math.random()-.5)*(camera.aspect<1?8:18), 1 + Math.random()*6), i*450);
+  setTimeout(() => { card(FINALE, true); $('again').hidden = false; }, 6000);
+}
+function dismiss(){
+  $('overlay').classList.remove('show'); current = -1;
+  if (seen.size === 6 && !finale) startFinale();
+}
+$('close').onclick = () => {                  // "Keep going" also opens the next unopened photo
+  const last = current;
+  dismiss();
+  if (finale || last < 0) return;
+  const next = [1,2,3,4,5,6].map(k => (last + k) % 6).find(k => !seen.has(k));
+  if (next !== undefined) open(next);
+};
+$('next').onclick = () => {
+  if (finale) { if (finaleT >= 6) card(FINALE, true); return; }
+  const i = CHAPTERS.findIndex((_, k) => !seen.has(k)); if (i >= 0) open(i);
+};
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('overlay').classList.contains('show')) dismiss(); });
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), look = {x:0, y:0};
+function pick(e){
+  if (finale) return;
+  ptr.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1); ray.setFromCamera(ptr, camera);
+  return ray.intersectObjects(memories.map(m => m.target))[0]?.object.userData.i;
+}
+if (renderer) {
+  const el = renderer.domElement;
+  el.addEventListener('pointermove', e => { look.x = e.clientX/innerWidth - .5; look.y = e.clientY/innerHeight - .5; el.style.cursor = pick(e) === undefined ? 'default' : 'pointer'; });
+  el.addEventListener('click', e => {
+    const i = pick(e);
+    if (i !== undefined) open(i);
+    else spark(new THREE.Vector3(), new THREE.Vector3((Math.random()-.5)*5, 3, 1), PINK, 1.2, 1.5, 1.5);
+  });
+}
+
+/* Music: your music.mp3 if present, otherwise an original music-box waltz */
+let audio, playing = false, scheduler, nextTime = 0, bar = 0;
+const track = new Audio('music.mp3'); track.loop = true; track.preload = 'auto';
+const hz = m => 440 * 2 ** ((m-69)/12);
+const BARS = [[50,[66,69,74],[78,81,78]],[45,[64,69,73],[76,73,69]],[47,[66,71,74],[74,78,83]],[43,[67,71,74],[81,79,78]],
+              [50,[66,69,74],[78,74,81]],[42,[66,69,73],[85,81,78]],[43,[67,71,74],[83,79,74]],[45,[64,69,73],[76,81,85]]];
+function note(m, t, dur, vol){
+  const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = hz(m);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t+dur+.05);
+}
+function schedule(){
+  if (nextTime < audio.currentTime) nextTime = audio.currentTime + .1;
+  while (nextTime < audio.currentTime + 2) {
+    const [bass, chord, tune] = BARS[bar++ % BARS.length];
+    note(bass, nextTime, 2, .14);
+    [1,2].forEach(b => chord.forEach(n => note(n-12, nextTime + b*.55, .9, .03)));
+    tune.forEach((n,b) => { note(n, nextTime + b*.55, 1.4, .09); note(n+12, nextTime + b*.55, .6, .02); });
+    nextTime += 1.65;
+  }
+}
+function chime(){ if (playing && audio) [86,90,93,98].forEach((n,i) => note(n, audio.currentTime + i*.09, 1, .04)); }
+function setMusic(on){
+  playing = on; $('music').textContent = on ? '🔇 Pause' : '🎵 Music'; $('music').setAttribute('aria-pressed', on);
+  clearInterval(scheduler);
+  if (!on) { track.pause(); audio?.suspend(); return; }
+  audio ??= new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  track.play().catch(err => {          // called straight from the tap, so phones allow it
+    if (!playing || err.name === 'AbortError') return;
+    clearInterval(scheduler); schedule(); scheduler = setInterval(schedule, 250);
+  });
+}
+$('music').onclick = () => setMusic(!playing);
+$('again').onclick = () => location.reload();          // back to the very beginning
+$('begin').onclick = () => { $('start').classList.remove('show'); setMusic(true); };
+
+const clock = new THREE.Clock(), tmp = new THREE.Color();
+renderer?.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  if (finale) finaleT += dt;
+  const spell = finale;
+  const beat = spell || calm ? 1 : 1 + .06*Math.max(0, Math.sin(t*4.4))**6 + .035*Math.max(0, Math.sin(t*4.4 - .8))**6;
+  const turn = spell || calm ? 0 : Math.sin(t*.45)*.45;
+  const fit = spell && camera.aspect < 1 ? .9 : 1, ease = Math.min(1, dt*2.2);
+  const cos = Math.cos(turn), sin = Math.sin(turn);
+  for (let i = 0; i < N; i++) {
+    const [x,y,z] = spell ? textPts[i] : heartPts[i], j = i*3;
+    const tx = (x*cos + z*sin)*beat*fit, ty = y*beat*fit, tz = (z*cos - x*sin)*beat;
+    heart.pos[j] += (tx - heart.pos[j])*ease; heart.pos[j+1] += (ty - heart.pos[j+1])*ease; heart.pos[j+2] += (tz - heart.pos[j+2])*ease;
+    tmp.lerpColors(PURPLE, BLUE, THREE.MathUtils.clamp(heart.pos[j]/6 + .5 + Math.sin(t*.8)*.12, 0, 1));
+    if ((i + Math.floor(t*9)) % 61 === 0) tmp.set(0xffffff);
+    tmp.toArray(heart.col, j);
+  }
+  heart.g.attributes.position.needsUpdate = heart.g.attributes.color.needsUpdate = true;
+  souls.forEach((s, k) => {
+    for (let i = s.trail.length-1; i > 0; i--) s.trail[i].position.copy(s.trail[i-1].position);
+    s.trail[0].position.copy(s.g.position);
+    const a = t*.9 + k*Math.PI, r = spell ? 4.2*fit : 3;
+    s.g.position.set(Math.cos(a)*r, Math.sin(a*2)*.6 + (spell ? Math.sin(a)*3.2 : .2), Math.sin(a)*(spell ? .5 : 2.4));
+  });
+  memories.forEach((m, i) => {
+    let [x,y] = m.holder.userData.home;
+    if (finale && camera.aspect < 1) { x = (i%3 - 1)*2.9; y = i < 3 ? 5.6 : -5.2; }
+    const bob = calm ? 0 : Math.sin(t*1.3 + i*1.4)*.22;
+    if (!m.placed) { m.holder.position.set(x, y, 0); m.placed = true; }
+    m.holder.position.x += (x - m.holder.position.x)*ease; m.holder.position.y += (y + bob - m.holder.position.y)*ease;
+    m.model.rotation.y = Math.sin(t*.8 + i)*.3; m.model.rotation.z = (i%2 ? .07 : -.07);
+    m.halo.material.opacity = seen.has(i) ? .28 : .5 + Math.sin(t*3 + i)*.2;
+  });
+  if (!calm) {
+    lanterns.forEach(l => { l.position.y += l.userData.v*dt; l.position.x += Math.sin(t*.5 + l.userData.v*9)*dt*.3; if (l.position.y > 24) l.position.y = -24; });
+    if ((shootWait -= dt) <= 0) { comet = { p:new THREE.Vector3((Math.random()-.5)*20, 6+Math.random()*6, -6), v:new THREE.Vector3(Math.random()<.5 ? -16 : 16, -7, 0), life:1 }; shootWait = 4 + Math.random()*7; }
+    if (comet) { for (let k = 0; k < 2; k++) { comet.p.addScaledVector(comet.v, dt/2); spark(comet.p, new THREE.Vector3(), 0xffffff, .45, .45, 0); } if ((comet.life -= dt) <= 0) comet = null; }
+  }
+  for (let i = temps.length-1; i >= 0; i--) {
+    const s = temps[i], u = s.userData;
+    u.life -= dt; u.v.y -= u.gravity*dt; s.position.addScaledVector(u.v, dt); s.material.opacity = Math.max(0, u.life/u.max);
+    if (u.life <= 0) { scene.remove(s); s.material.dispose(); temps.splice(i,1); }
+  }
+  camera.position.x += (look.x*1.6 - camera.position.x)*.04;
+  camera.position.y += (-look.y*1.2 - camera.position.y)*.04;
+  camera.lookAt(0,0,0);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
